@@ -1,0 +1,46 @@
+# === 后端 (Spring Boot) ===
+ai-investor/target/
+ai-investor/.mvn/
+ai-investor/logs/
+ai-investor/*.jar
+ai-investor/*.war
+ai-investor/*.zip
+ai-investor/*.tar.gz
+ai-investor/HELP.md
+
+# 关键：忽略核心配置文件（防止密码/密钥外泄）
+ai-investor/src/main/resources/application.yml
+ai-investor/src/main/resources/application-*.yml
+
+# === 前端 (Vue/Vite) ===
+ai-investor-web/node_modules/
+ai-investor-web/dist/
+ai-investor-web/.env.local
+ai-investor-web/.env.*.local
+ai-investor-web/npm-debug.log*
+ai-investor-web/yarn-debug.log*
+ai-investor-web/yarn-error.log*
+
+# === IDE & 系统 ===
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+temp/
+tmp/
+
+# === 敏感信息与私密文档 (亮点锁死) ===
+.env
+PLAN.md
+proceed.md
+ai-investor/PLAN.md
+ai-investor/proceed.md
+ai-investor/knowledge/
+
+# 策略：忽略所有 md 文件，但保留 README.md
+*.md
+!README.md
+!ai-investor/README.md

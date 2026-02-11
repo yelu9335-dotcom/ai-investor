@@ -1,0 +1,176 @@
+/* 
+  AI-INVESTOR DELUXE SYSTEM v3.0 
+  核心理念：深度质感、大圆弧、机构级排版 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 优化后的系统字体栈：优先英文数字，兼顾中文显示 */
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-900: #0f172a;
+
+  /* 专业的金融终端配色：涨红跌绿 */
+  --color-up: #f23645;
+  --color-down: #089981;
+  --color-orange-500: #f97316;
+
+  /* 调整圆角大小，更显专业严谨 (大学生/企业级风格) */
+  --radius-xl: 0.75rem;
+  /* 12px */
+  --radius-2xl: 1rem;
+  /* 16px */
+  --radius-3xl: 1.5rem;
+  /* 24px */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  /* 动态极光背景 */
+  background-image:
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(249, 115, 22, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(45, 212, 191, 0.15) 0px, transparent 50%);
+  background-attachment: fixed;
+  background-size: 200% 200%;
+  animation: aurora-move 20s ease infinite;
+  color: var(--color-slate-900);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+}
+
+@keyframes aurora-move {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 100%;
+  }
+
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* ==================== 旗舰级磨砂玻璃卡片 (Glassmorphism Pro) ==================== */
+.card,
+.n-card {
+  @apply bg-white/80 backdrop-blur-xl transition-all duration-500 ease-out !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: var(--radius-2xl) !important;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.02),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
+  /* 内发光提升质感 */
+}
+
+.card:hover,
+.n-card:hover {
+  transform: translateY(-4px);
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.05),
+    0 8px 10px -6px rgba(0, 0, 0, 0.01) !important;
+}
+
+/* ==================== 极简边界导航 ==================== */
+.navbar,
+.n-layout-header {
+  @apply sticky top-0 z-50;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--color-slate-200) !important;
+  height: 64px !important;
+}
+
+/* ==================== 专业标题排版 ==================== */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em !important;
+  font-weight: 800 !important;
+}
+
+.section-label {
+  @apply text-[11px] font-extrabold uppercase tracking-[0.2em] text-slate-400 mb-4 block;
+}
+
+/* ==================== 数据表格：大厂列表规范 ==================== */
+.n-data-table {
+  @apply rounded-xl overflow-hidden border border-slate-200 !important;
+  /* 增加边框，减小圆角 */
+  background: white !important;
+  /* 表格背景改为纯白，增加对比 */
+}
+
+.n-data-table .n-data-table-th {
+  @apply bg-slate-50 text-slate-500 font-bold text-[11px] uppercase tracking-wider py-3 px-4 !important;
+  border-bottom: 1px solid var(--color-slate-200) !important;
+}
+
+.n-data-table .n-data-table-td {
+  @apply py-2.5 px-4 bg-white border-b border-slate-50 text-[13px] font-medium !important;
+}
+
+.n-data-table .n-data-table-tr:hover .n-data-table-td {
+  @apply bg-slate-50 !important;
+}
+
+/* ==================== 按钮与交互 ==================== */
+.n-button {
+  @apply rounded-xl font-bold transition-all active:scale-95 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ==================== 统一数字展示 ==================== */
+.num-font {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
+  @apply tracking-tighter;
+}
+
+.text-up {
+  color: var(--color-up) !important;
+}
+
+.text-down {
+  color: var(--color-down) !important;
+}
+
+.bg-up {
+  background-color: var(--color-up) !important;
+  color: white !important;
+}
+
+.bg-down {
+  background-color: var(--color-down) !important;
+  color: white !important;
+}
+
+/* 美化滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full border-2 border-white;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}

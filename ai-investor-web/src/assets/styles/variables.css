@@ -1,0 +1,69 @@
+/* CSS 变量 - 设计规范 - 黑金奢华风格 */
+:root {
+  /* 主色调 - 奢华金/琥珀 */
+  --primary: #f59e0b;
+  /* amber-500 */
+  --primary-light: #fbbf24;
+  /* amber-400 */
+  --primary-dark: #d97706;
+  /* amber-600 */
+  --accent: #f59e0b;
+  /* amber-500 */
+
+  /* 背景色 - 暖炭黑 */
+  --bg-dark: #121212;
+  /* 纯黑偏暖 */
+  --bg-darker: #0a0a0a;
+  /* 极深黑 */
+  --bg-card: rgba(30, 30, 30, 0.7);
+  /* 深色卡片 */
+  --bg-hover: rgba(245, 158, 11, 0.1);
+  /* 金色微光 */
+
+  /* 文字颜色 */
+  --text-primary: #fffaeb;
+  /* 暖白 */
+  --text-secondary: #d4d4d8;
+  /* 暖灰 */
+  --text-muted: #a1a1aa;
+
+  /* 股票涨跌 */
+  --stock-up: #ef4444;
+  /* 红涨 */
+  --stock-down: #22c55e;
+  /* 绿跌 */
+
+  /* 边框 */
+  --border-color: rgba(245, 158, 11, 0.2);
+  /* 微弱金边 */
+  --border-hover: rgba(245, 158, 11, 0.5);
+  /* 亮金边 */
+
+  /* 毛玻璃 */
+  --glass-bg: rgba(20, 20, 20, 0.6);
+  --glass-border: rgba(245, 158, 11, 0.15);
+  --glass-blur: 16px;
+
+  /* 阴影 */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.8);
+  --shadow-primary: 0 0 20px rgba(245, 158, 11, 0.25);
+  /* 金色光晕 */
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 动画 */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 层级 */
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
